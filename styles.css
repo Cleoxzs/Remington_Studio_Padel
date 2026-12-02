@@ -1,0 +1,1075 @@
+/* ==========================================================================
+   PADEL CLUB — Brand Palette & Design System
+   Colors supplied by user:
+     01 Deep Padel Green : #013F32
+     02 Electric Volt    : #E7FE25
+     03 Crisp Off-White  : #FDFDFD
+     04 Obsidian Black   : #161616
+   ========================================================================== */
+
+:root {
+  --color-green: #013F32;
+  --color-volt: #E7FE25;
+  --color-white: #FDFDFD;
+  --color-black: #161616;
+
+  /* Derived surfaces & borders strictly from the 4 brand tokens */
+  --surface-dark-elevated: #1E1E1E;
+  --surface-green-elevated: #024D3D;
+  --surface-light-muted: #F3F4F2;
+
+  --border-on-dark: rgba(253, 253, 253, 0.14);
+  --border-on-green: rgba(231, 254, 37, 0.24);
+  --border-on-light: rgba(22, 22, 22, 0.14);
+
+  --text-muted-on-dark: rgba(253, 253, 253, 0.78);
+  --text-muted-on-light: rgba(22, 22, 22, 0.72);
+
+  /* Tilted Background Banner Controls (easy to fine-tune) */
+  --bg-hero-main-opacity: 0.44;
+  --bg-hero-accent-opacity: 0.32;
+  --bg-venue-opacity: 0.18;
+  --bg-courts-opacity: 0.09;
+  --bg-res-main-opacity: 0.22;
+  --bg-res-secondary-opacity: 0.13;
+
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  --header-height: 72px;
+  --transition-fast: 150ms ease;
+  --transition-enter: 200ms ease-out;
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-white);
+  background-color: var(--color-black);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+/* Focus & Skip Link */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 1000;
+  padding: 10px 16px;
+  background-color: var(--color-volt);
+  color: var(--color-green);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-volt);
+  outline-offset: 3px;
+}
+
+.section-light :focus-visible {
+  outline-color: var(--color-green);
+}
+
+/* Layout Containers (varied widths per section) */
+.container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.container-wide {
+  max-width: 1160px;
+}
+
+.container-narrow {
+  max-width: 880px;
+}
+
+/* ==========================================================================
+   Header (Fixed Solid Bar — No Glassmorphism)
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: var(--color-black);
+  border-bottom: 1px solid var(--border-on-dark);
+}
+
+.header-inner {
+  max-width: 1160px;
+  height: var(--header-height);
+  margin-inline: auto;
+  padding-inline: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.125rem;
+  letter-spacing: 0.08em;
+  color: var(--color-white);
+}
+
+.site-nav {
+  display: flex;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-link {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-muted-on-dark);
+  padding-block: 6px;
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--color-white);
+  border-bottom-color: var(--color-volt);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  background-color: transparent;
+  color: var(--color-white);
+  border: 1px solid var(--border-on-dark);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.menu-toggle:hover {
+  border-color: var(--color-volt);
+  color: var(--color-volt);
+}
+
+.mobile-nav {
+  background-color: var(--color-black);
+  border-bottom: 1px solid var(--border-on-dark);
+  padding: 12px 24px 20px;
+}
+
+.mobile-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mobile-nav-link {
+  display: block;
+  padding: 10px 12px;
+  font-weight: 500;
+  color: var(--color-white);
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.mobile-nav-link:hover {
+  background-color: var(--color-green);
+  color: var(--color-volt);
+}
+
+/* ==========================================================================
+   Buttons (Crisp Athletic Rectangles — No Scaling Hover, No Pills)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: var(--radius-md);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.btn-sm {
+  padding: 10px 16px;
+  font-size: 0.875rem;
+}
+
+.btn-volt {
+  background-color: var(--color-volt);
+  color: var(--color-green);
+  border-color: var(--color-volt);
+}
+
+.btn-volt:hover {
+  background-color: var(--color-white);
+  color: var(--color-black);
+  border-color: var(--color-white);
+}
+
+.btn-outline-light {
+  background-color: transparent;
+  color: var(--color-white);
+  border-color: rgba(253, 253, 253, 0.45);
+}
+
+.btn-outline-light:hover {
+  border-color: var(--color-volt);
+  color: var(--color-volt);
+  background-color: rgba(1, 63, 50, 0.45);
+}
+
+/* ==========================================================================
+   Tilted Background Banner System (Shared Architectural Layer)
+   ========================================================================== */
+.tilted-bg-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tilted-banner {
+  position: absolute;
+  overflow: hidden;
+  border-top: 1px solid rgba(231, 254, 37, 0.22);
+  border-bottom: 1px solid rgba(231, 254, 37, 0.22);
+}
+
+.tilted-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Hero Tilted Banners */
+.tilted-banner--hero-main {
+  top: -12%;
+  left: -10%;
+  width: 120%;
+  height: 76%;
+  transform: rotate(-5.5deg);
+  opacity: var(--bg-hero-main-opacity);
+}
+
+.tilted-banner--hero-accent {
+  bottom: -14%;
+  right: -12%;
+  width: 82%;
+  height: 54%;
+  transform: rotate(4.5deg);
+  opacity: var(--bg-hero-accent-opacity);
+  border-left: 1px solid rgba(231, 254, 37, 0.26);
+}
+
+/* Venue Section Tilted Banner */
+.tilted-banner--venue {
+  top: 16%;
+  left: -12%;
+  width: 124%;
+  height: 62%;
+  transform: rotate(-6deg);
+  opacity: var(--bg-venue-opacity);
+  filter: saturate(0.75) contrast(1.08);
+}
+
+/* Light Courts Section Tilted Banner */
+.tilted-banner--courts {
+  top: 10%;
+  left: -12%;
+  width: 124%;
+  height: 74%;
+  transform: rotate(5deg);
+  opacity: var(--bg-courts-opacity);
+  border-color: rgba(1, 63, 50, 0.16);
+  filter: grayscale(25%) contrast(1.1);
+}
+
+/* Reservations Section Tilted Banners */
+.tilted-banner--reservations {
+  top: -8%;
+  left: -12%;
+  width: 124%;
+  height: 64%;
+  transform: rotate(-4.5deg);
+  opacity: var(--bg-res-main-opacity);
+}
+
+.tilted-banner--reservations-secondary {
+  bottom: -14%;
+  right: -10%;
+  width: 90%;
+  height: 46%;
+  transform: rotate(6deg);
+  opacity: var(--bg-res-secondary-opacity);
+}
+
+/* ==========================================================================
+   Hero Banner (Top Center Campaign Ad)
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: calc(100svh - 24px);
+  padding: calc(var(--header-height) + 72px) 24px 96px;
+  background-color: var(--color-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(1, 63, 50, 0.42) 0%, rgba(22, 22, 22, 0.84) 80%),
+    linear-gradient(180deg, rgba(22, 22, 22, 0.48) 0%, rgba(1, 63, 50, 0.28) 50%, rgba(22, 22, 22, 0.78) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-title {
+  font-size: clamp(2.75rem, 7.2vw, 5.75rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--color-white);
+  text-transform: uppercase;
+}
+
+.hero-title-volt {
+  display: block;
+  margin-top: 8px;
+  color: var(--color-volt);
+}
+
+.hero-copy {
+  max-width: 58ch;
+  margin-top: 28px;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  color: var(--color-white);
+  opacity: 0.92;
+}
+
+.hero-cta-row {
+  margin-top: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* ==========================================================================
+   Tilted Campaign Ribbon (Single Ambient Motion — Pauses on Hover/Focus)
+   ========================================================================== */
+.ribbon-wrap {
+  position: relative;
+  z-index: 5;
+  margin-top: -22px;
+  margin-bottom: -22px;
+  background-color: var(--color-volt);
+  color: var(--color-green);
+  transform: rotate(-1.6deg);
+  width: 104%;
+  margin-left: -2%;
+  border-top: 2px solid var(--color-black);
+  border-bottom: 2px solid var(--color-black);
+  overflow: hidden;
+}
+
+.ribbon-track {
+  display: flex;
+  width: max-content;
+  padding-block: 14px;
+  animation: ribbon-scroll 26s linear infinite;
+}
+
+.ribbon-wrap:hover .ribbon-track,
+.ribbon-wrap:focus-within .ribbon-track {
+  animation-play-state: paused;
+}
+
+.ribbon-group {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.ribbon-sep {
+  opacity: 0.45;
+}
+
+@keyframes ribbon-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==========================================================================
+   Sections & Headings
+   ========================================================================== */
+.section {
+  position: relative;
+  padding-block: 112px;
+  overflow: hidden;
+}
+
+.section-dark {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.section-light {
+  background-color: var(--color-white);
+  color: var(--color-black);
+}
+
+.section-green {
+  background-color: var(--color-green);
+  color: var(--color-white);
+}
+
+.section-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.section-index {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 0.95;
+  color: var(--color-volt);
+  min-width: 56px;
+}
+
+.section-index--light {
+  color: var(--color-green);
+}
+
+.section-kicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--color-volt);
+  margin-bottom: 6px;
+}
+
+.section-kicker--light {
+  color: var(--color-green);
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3.125rem);
+  font-weight: 800;
+  color: var(--color-white);
+}
+
+.section-title--light {
+  color: var(--color-black);
+}
+
+.section-lead {
+  max-width: 62ch;
+  font-size: 1.0625rem;
+  color: var(--text-muted-on-light);
+  margin-bottom: 44px;
+}
+
+.section-lead--dark {
+  color: var(--text-muted-on-dark);
+}
+
+/* ==========================================================================
+   Section 01: Venue & Hours Layout
+   ========================================================================== */
+.venue-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.venue-primary {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.info-block {
+  background-color: rgba(22, 22, 22, 0.92);
+  border: 1px solid var(--border-on-dark);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+}
+
+.info-block-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  color: var(--color-volt);
+}
+
+.info-block-head h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-white);
+}
+
+.ui-icon {
+  flex-shrink: 0;
+}
+
+.venue-address {
+  font-style: normal;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--color-white);
+  margin-bottom: 12px;
+}
+
+.venue-note,
+.hours-footnote {
+  font-size: 0.9375rem;
+  color: var(--text-muted-on-dark);
+  max-width: 58ch;
+}
+
+.inline-actions {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hours-list {
+  margin: 0 0 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-block: 11px;
+  border-bottom: 1px solid var(--border-on-dark);
+}
+
+.hours-row:last-child {
+  border-bottom: none;
+}
+
+.hours-row dt {
+  font-weight: 500;
+  color: var(--text-muted-on-dark);
+}
+
+.hours-row dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-white);
+}
+
+.venue-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.venue-photo-frame {
+  margin: 0;
+  background-color: var(--color-green);
+  border: 1px solid var(--border-on-green);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.venue-photo-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.venue-photo-frame figcaption {
+  padding: 16px 20px;
+  font-size: 0.875rem;
+  color: var(--color-white);
+  border-top: 1px solid var(--border-on-green);
+}
+
+.access-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.access-item {
+  background-color: var(--color-green);
+  border: 1px solid var(--border-on-green);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.access-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-volt);
+}
+
+.access-value {
+  font-size: 0.9rem;
+  color: var(--color-white);
+}
+
+/* ==========================================================================
+   Section 02: Numbered Facility Ledger (Light Surface)
+   ========================================================================== */
+.spec-ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--color-green);
+}
+
+.spec-row {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 20px;
+  padding-block: 28px;
+  border-bottom: 1px solid var(--border-on-light);
+  align-items: start;
+}
+
+.spec-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--color-green);
+  background-color: var(--color-volt);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+}
+
+.spec-body h3 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--color-black);
+  margin-bottom: 8px;
+}
+
+.spec-body p {
+  color: var(--text-muted-on-light);
+  max-width: 60ch;
+}
+
+/* ==========================================================================
+   Section 03: Reservation Information (Informational Only)
+   ========================================================================== */
+.reservation-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.channel-card {
+  background-color: rgba(22, 22, 22, 0.92);
+  border: 1px solid var(--border-on-dark);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.channel-card--featured {
+  border-color: var(--color-volt);
+}
+
+.channel-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-volt);
+  color: var(--color-green);
+  margin-bottom: 16px;
+}
+
+.channel-tag--subtle {
+  background-color: var(--color-green);
+  color: var(--color-volt);
+  border: 1px solid var(--border-on-green);
+}
+
+.channel-top h3 {
+  font-size: 1.625rem;
+  font-weight: 800;
+  color: var(--color-white);
+  margin-bottom: 10px;
+}
+
+.channel-top p {
+  color: var(--text-muted-on-dark);
+  max-width: 48ch;
+}
+
+.channel-details {
+  margin: 0;
+  border-top: 1px solid var(--border-on-dark);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.detail-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.detail-line dt {
+  font-size: 0.875rem;
+  color: var(--text-muted-on-dark);
+}
+
+.detail-line dd {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-white);
+}
+
+.copy-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.inline-copy-btn {
+  padding: 5px 10px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-green);
+  background-color: var(--color-volt);
+  border: 1px solid var(--color-volt);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.inline-copy-btn:hover {
+  background-color: var(--color-white);
+  color: var(--color-black);
+  border-color: var(--color-white);
+}
+
+/* Booking Policy Horizontal Strip */
+.policy-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 24px 28px;
+  background-color: rgba(22, 22, 22, 0.88);
+  border: 1px solid var(--border-on-green);
+  border-radius: var(--radius-lg);
+}
+
+.policy-item h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-volt);
+  margin-bottom: 6px;
+}
+
+.policy-item p {
+  font-size: 0.9rem;
+  color: var(--text-muted-on-dark);
+}
+
+.sample-notice {
+  margin-top: 20px;
+  font-size: 0.8125rem;
+  color: rgba(253, 253, 253, 0.78);
+  border-left: 3px solid var(--color-volt);
+  padding-left: 12px;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  background-color: var(--color-black);
+  border-top: 1px solid var(--border-on-dark);
+  padding-block: 44px;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.footer-brand p {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  color: var(--text-muted-on-dark);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted-on-dark);
+  transition: color var(--transition-fast);
+}
+
+.footer-links a:hover {
+  color: var(--color-volt);
+}
+
+/* ==========================================================================
+   Copy Toast
+   ========================================================================== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 200;
+  padding: 12px 18px;
+  background-color: var(--color-volt);
+  color: var(--color-green);
+  font-size: 0.875rem;
+  font-weight: 700;
+  border: 1.5px solid var(--color-black);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* Reveal helper (200ms subtle entrance) */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--transition-enter), transform var(--transition-enter);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (1024 / 768 / 375)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .venue-layout,
+  .reservation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .policy-bar {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-nav,
+  .header-actions .btn {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .section {
+    padding-block: 80px;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: calc(var(--header-height) + 56px) 20px 80px;
+  }
+
+  .section-header {
+    gap: 14px;
+  }
+
+  .spec-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .access-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .info-block,
+  .channel-card {
+    padding: 22px;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Compliance (MO10 — Static under prefers-reduced-motion)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ribbon-track {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
