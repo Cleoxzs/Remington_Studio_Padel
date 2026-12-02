@@ -6,12 +6,12 @@
   <title>Remington Studio — It's Not Just a Game</title>
   <meta
     name="description"
-    content="It's not just a game. Discover Remington Studio padel club location, court facilities, opening hours, and where to reserve your next court."
+    content="It's not just a game. Discover Remington Studio padel courts, location, facilities, opening hours, and reservation channels."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -19,19 +19,36 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Fixed Solid Navigation -->
-  <header class="site-header" id="top">
-    <div class="header-inner">
+  <!-- Editorial Full-Bleed Hero Poster -->
+  <header class="hero-poster" id="top">
+    <!-- Tilted Layered Banner Backgrounds -->
+    <div class="tilted-bg-stage" aria-hidden="true">
+      <div class="tilted-banner tilted-banner--hero-main">
+        <img src="banner/banner3.jpg" alt="" loading="eager" />
+      </div>
+      <div class="tilted-banner tilted-banner--hero-secondary">
+        <img src="banner/banenr2.jpg" alt="" loading="eager" />
+      </div>
+    </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <!-- Top Editorial Navigation Bar -->
+    <div class="hero-topbar">
+      <nav class="topbar-left" aria-label="Primary navigation">
+        <a href="#venue" class="top-link">Venue &amp; Hours</a>
+        <a href="#facilities" class="top-link">Facilities</a>
+      </nav>
+
       <a href="#top" class="brand" aria-label="Remington Studio Home">
         <svg
           class="brand-mark"
-          width="30"
-          height="30"
+          width="26"
+          height="26"
           viewBox="0 0 32 32"
           fill="none"
           aria-hidden="true"
         >
-          <rect x="2" y="2" width="28" height="28" rx="4" stroke="#E7FE25" stroke-width="2.2" />
+          <rect x="2" y="2" width="28" height="28" rx="4" stroke="#E7FE25" stroke-width="2.4" />
           <line x1="16" y1="2" x2="16" y2="30" stroke="#E7FE25" stroke-width="1.8" />
           <line x1="2" y1="16" x2="30" y2="16" stroke="#FDFDFD" stroke-width="1.4" stroke-dasharray="3 3" />
           <circle cx="22.5" cy="10" r="3" fill="#E7FE25" />
@@ -39,17 +56,8 @@
         <span class="brand-name">REMINGTON STUDIO</span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary navigation">
-        <ul class="nav-list">
-          <li><a href="#hero" class="nav-link is-active">Campaign</a></li>
-          <li><a href="#venue" class="nav-link">Venue &amp; Hours</a></li>
-          <li><a href="#courts" class="nav-link">The Club</a></li>
-          <li><a href="#reservations" class="nav-link">Reservations</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-actions">
-        <a href="#reservations" class="btn btn-volt btn-sm">Where to Book</a>
+      <div class="topbar-right">
+        <a href="#reservations" class="top-link top-link--volt">RESERVATIONS</a>
         <button
           type="button"
           class="menu-toggle"
@@ -58,123 +66,109 @@
           aria-controls="mobile-nav"
           aria-label="Toggle navigation menu"
         >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6" />
-            <line x1="3" y1="12" x2="21" y2="12" />
-            <line x1="3" y1="18" x2="21" y2="18" />
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
           </svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Drawer -->
+    <!-- Mobile Navigation Drawer -->
     <div class="mobile-nav" id="mobile-nav" hidden>
       <ul class="mobile-nav-list">
-        <li><a href="#hero" class="mobile-nav-link">Campaign</a></li>
         <li><a href="#venue" class="mobile-nav-link">Venue &amp; Hours</a></li>
-        <li><a href="#courts" class="mobile-nav-link">The Club</a></li>
+        <li><a href="#spotlight" class="mobile-nav-link">The Courts</a></li>
+        <li><a href="#facilities" class="mobile-nav-link">Facilities</a></li>
         <li><a href="#reservations" class="mobile-nav-link">Reservations</a></li>
       </ul>
+    </div>
+
+    <!-- Giant Edge-to-Edge Editorial Headline -->
+    <div class="hero-stage">
+      <h1 class="hero-mega-title">
+        NOT JUST <span class="mega-accent">A GAME</span>
+      </h1>
+
+      <div class="hero-meta-strip" aria-label="Club highlights">
+        <span>Panoramic Glass</span>
+        <span>South Jakarta</span>
+        <span>Open Daily</span>
+      </div>
+    </div>
+
+    <!-- Bottom Editorial Row (Manifesto Left + Solid Info Cards Right) -->
+    <div class="hero-bottom">
+      <div class="hero-manifesto">
+        <p class="manifesto-title">GAME ON,<br />PLAY HARD</p>
+        <p class="manifesto-sub">
+          Fast rallies off the back glass, floodlit evenings, and four walls built for your daily ritual.
+        </p>
+      </div>
+
+      <div class="hero-cards">
+        <a href="#venue" class="hero-mini-card">
+          <img
+            src="banner/banner1.jpg"
+            alt="Yellow padel ball on blue court surface beside white court line"
+            class="mini-card-thumb"
+          />
+          <div class="mini-card-body">
+            <span class="mini-card-kicker">LOCATION</span>
+            <strong>South Jakarta</strong>
+            <span class="mini-card-link">See address &rarr;</span>
+          </div>
+        </a>
+
+        <a href="#reservations" class="hero-mini-card hero-mini-card--volt">
+          <div class="mini-card-body">
+            <span class="mini-card-kicker mini-card-kicker--dark">DAILY HOURS</span>
+            <strong class="mini-card-hours">06:00 – 23:00</strong>
+            <span class="mini-card-link mini-card-link--dark">Where to reserve &rarr;</span>
+          </div>
+          <img
+            src="banner/banner4.jpg"
+            alt="Two padel balls near the net on a blue padel court"
+            class="mini-card-thumb"
+          />
+        </a>
+      </div>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- Top Center Ad-Style Hero Banner -->
-    <section class="hero" id="hero" aria-labelledby="hero-heading">
-      <!-- Tilted layered banner backgrounds -->
+    <!-- Section 01: Editorial Spotlight (White Canvas + #01 Venue Card + Tilted Centerpiece Slider Over Giant Text) -->
+    <section class="editorial-band" id="venue" aria-labelledby="venue-heading">
+      <!-- Subtle Tilted Background Banner -->
       <div class="tilted-bg-stage" aria-hidden="true">
-        <div class="tilted-banner tilted-banner--hero-main">
-          <img src="banner/banenr2.jpg" alt="" loading="eager" />
-        </div>
-        <div class="tilted-banner tilted-banner--hero-accent">
-          <img src="banner/banner3.jpg" alt="" loading="eager" />
-        </div>
-      </div>
-      <div class="hero-scrim" aria-hidden="true"></div>
-
-      <div class="hero-content">
-        <h1 id="hero-heading" class="hero-title">
-          IT'S NOT JUST A GAME.
-          <span class="hero-title-volt">IT'S A WAY OF LIFE.</span>
-        </h1>
-
-        <p class="hero-copy">
-          Step inside the glass. Hear the crisp pop off the carbon face, chase the rebound off the back wall, and turn an evening rally into your favorite ritual of the week.
-        </p>
-
-        <div class="hero-cta-row">
-          <a href="#venue" class="btn btn-volt">Find Our Location</a>
-          <a href="#reservations" class="btn btn-outline-light">Reservation Channels</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tilted Campaign Ribbon Divider (Single controlled ambient marquee) -->
-    <div class="ribbon-wrap" aria-hidden="true">
-      <div class="ribbon-track">
-        <div class="ribbon-group">
-          <span>IT'S NOT JUST A GAME</span>
-          <span class="ribbon-sep">/</span>
-          <span>FOUR WALLS ZERO LIMITS</span>
-          <span class="ribbon-sep">/</span>
-          <span>PLAY HARD STAY LATE</span>
-          <span class="ribbon-sep">/</span>
-          <span>PANORAMIC PADEL COURTS</span>
-          <span class="ribbon-sep">/</span>
-        </div>
-        <div class="ribbon-group" aria-hidden="true">
-          <span>IT'S NOT JUST A GAME</span>
-          <span class="ribbon-sep">/</span>
-          <span>FOUR WALLS ZERO LIMITS</span>
-          <span class="ribbon-sep">/</span>
-          <span>PLAY HARD STAY LATE</span>
-          <span class="ribbon-sep">/</span>
-          <span>PANORAMIC PADEL COURTS</span>
-          <span class="ribbon-sep">/</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Section 01: Venue & Location Information -->
-    <section class="section section-dark" id="venue" aria-labelledby="venue-heading">
-      <div class="tilted-bg-stage" aria-hidden="true">
-        <div class="tilted-banner tilted-banner--venue">
-          <img src="banner/banner1.jpg" alt="" loading="lazy" />
+        <div class="tilted-banner tilted-banner--editorial">
+          <img src="banner/banenr2.jpg" alt="" loading="lazy" />
         </div>
       </div>
 
-      <div class="container container-wide section-inner">
-        <div class="section-header">
-          <span class="section-index">01</span>
-          <div>
-            <p class="section-kicker">LOCATION &amp; HOURS</p>
-            <h2 id="venue-heading" class="section-title">Where the Courts Are</h2>
+      <div class="container editorial-inner">
+        <!-- Top Row: Left Circular Badge + Right #01 Location & Hours Card -->
+        <div class="editorial-top-row">
+          <div class="round-stat-badge">
+            <span class="round-badge-big">DAILY</span>
+            <span class="round-badge-sub">06:00 AM – 11:00 PM<br />Weekend til 12:00 AM</span>
           </div>
-        </div>
 
-        <div class="venue-layout">
-          <!-- Left: Core Address, Hours & Access -->
-          <div class="venue-primary">
-            <div class="info-block" data-sample="true">
-              <div class="info-block-head">
-                <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
-                  <circle cx="12" cy="11" r="2.2" />
-                </svg>
-                <h3>Club Address</h3>
-              </div>
-              <address class="venue-address">
-                <strong>Remington Studio</strong><br />
-                Jl. Kemang Raya No. 88, Block B<br />
-                South Jakarta 12730, Indonesia
+          <article class="numbered-feature-card" data-sample="true">
+            <span class="feature-rank">#01</span>
+            <div class="feature-copy">
+              <h2 id="venue-heading">Where Remington Studio Is Located</h2>
+              <address class="editorial-address">
+                <strong>Remington Studio</strong> — Jl. Kemang Raya No. 88, Block B, South Jakarta 12730, Indonesia
               </address>
-              <p class="venue-note">
-                Located 5 minutes from the main Kemang intersection. Dedicated on-site car &amp; motorcycle parking available directly behind Court 1.
+              <p class="editorial-note">
+                5 minutes from the main Kemang intersection. Free on-site car &amp; motorcycle parking directly behind Court 1.
               </p>
-              <div class="inline-actions">
+              <div class="editorial-actions">
                 <button
                   type="button"
-                  class="btn btn-volt btn-sm"
+                  class="btn btn-green btn-sm"
                   data-copy="Remington Studio, Jl. Kemang Raya No. 88, Block B, South Jakarta 12730, Indonesia"
                 >
                   Copy Address
@@ -183,261 +177,268 @@
                   href="https://maps.google.com/?q=Kemang+Raya+South+Jakarta"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn btn-outline-light btn-sm"
+                  class="btn btn-outline-dark btn-sm"
                 >
-                  Open in Google Maps
+                  Google Maps
                 </a>
               </div>
             </div>
+          </article>
+        </div>
 
-            <div class="info-block" data-sample="true">
-              <div class="info-block-head">
-                <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9" />
-                  <polyline points="12 7 12 12 15.5 14" />
-                </svg>
-                <h3>Opening Hours</h3>
-              </div>
-              <dl class="hours-list">
-                <div class="hours-row">
-                  <dt>Monday – Friday</dt>
-                  <dd>06:00 AM – 11:00 PM</dd>
-                </div>
-                <div class="hours-row">
-                  <dt>Saturday – Sunday</dt>
-                  <dd>06:00 AM – 12:00 AM</dd>
-                </div>
-                <div class="hours-row">
-                  <dt>Public Holidays</dt>
-                  <dd>07:00 AM – 11:00 PM</dd>
-                </div>
-              </dl>
-              <p class="hours-footnote">
-                Last court session starts 60 minutes prior to closing. Floodlights turn on automatically at 05:30 PM.
-              </p>
+        <!-- Centerpiece: Giant Split Typography + Tilted Interactive Court Card -->
+        <div class="centerpiece-showcase" id="spotlight">
+          <div class="centerpiece-bg-type" aria-hidden="true">
+            <div class="type-row">
+              <span class="type-muted">Play</span>
+              <span class="type-bold">Beyond</span>
+            </div>
+            <div class="type-row">
+              <span class="type-bold">Four</span>
+              <span class="type-muted">Walls</span>
             </div>
           </div>
 
-          <!-- Right: Visual Editorial Showcase + Quick Venue Facts -->
-          <aside class="venue-visual">
-            <figure class="venue-photo-frame">
+          <figure class="tilted-center-card">
+            <img
+              id="spotlight-img"
+              src="banner/banner4.jpg"
+              alt="Two yellow padel balls next to the white court line and black net"
+              loading="lazy"
+            />
+            <figcaption class="tilted-card-caption">
+              <strong id="spotlight-title">Panoramic Blue Turf</strong>
+              <span id="spotlight-sub">Pro-grade surface &amp; 12mm tempered glass</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Slider Controls -->
+        <div class="spotlight-controls" aria-label="Court gallery controls">
+          <button type="button" class="circle-btn circle-btn--light" id="prev-slide" aria-label="Previous court photo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+
+          <div class="slide-dots" id="slide-dots" role="tablist" aria-label="Select court photo">
+            <button type="button" class="dot is-active" data-index="0" aria-label="Photo 1"></button>
+            <button type="button" class="dot" data-index="1" aria-label="Photo 2"></button>
+            <button type="button" class="dot" data-index="2" aria-label="Photo 3"></button>
+            <button type="button" class="dot" data-index="3" aria-label="Photo 4"></button>
+          </div>
+
+          <button type="button" class="circle-btn circle-btn--dark" id="next-slide" aria-label="Next court photo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Asymmetric Facilities Tour (Matches Bottom Reference Band) -->
+    <section class="tour-band" id="facilities" aria-labelledby="facilities-heading">
+      <div class="tilted-bg-stage" aria-hidden="true">
+        <div class="tilted-banner tilted-banner--tour">
+          <img src="banner/banner1.jpg" alt="" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="container tour-inner">
+        <div class="tour-layout">
+          <!-- Left Editorial Column -->
+          <div class="tour-intro">
+            <img
+              src="banner/banner1.jpg"
+              alt="Padel ball on the court line"
+              class="tour-mini-preview"
+              loading="lazy"
+            />
+            <h2 id="facilities-heading" class="tour-title">
+              Take A Tour<br />Of Our<br />Facilities
+            </h2>
+            <p class="tour-copy">
+              Built for smooth rallies from morning drills to late-night doubles. Show up with your shoes—everything else is ready on site.
+            </p>
+
+            <dl class="compact-hours">
+              <div>
+                <dt>Mon – Fri</dt>
+                <dd>06:00 AM – 11:00 PM</dd>
+              </div>
+              <div>
+                <dt>Sat – Sun</dt>
+                <dd>06:00 AM – 12:00 AM</dd>
+              </div>
+              <div>
+                <dt>Holidays</dt>
+                <dd>07:00 AM – 11:00 PM</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Right Editorial Visual Facility Cards -->
+          <div class="tour-cards">
+            <article class="facility-photo-card">
               <img
-                src="banner/banner4.jpg"
-                alt="Two yellow padel balls resting beside the white court line and black net on a blue padel court surface"
+                src="banner/banenr2.jpg"
+                alt="Top-down view of padel rackets and balls on a blue padel court"
                 loading="lazy"
               />
-              <figcaption>
-                Panoramic blue turf courts with high-visibility LED lighting for evening matches.
-              </figcaption>
-            </figure>
+              <div class="facility-overlay">
+                <span class="facility-num">01</span>
+                <h3>Panoramic Glass Courts</h3>
+                <p>Tournament blue turf, 12mm glass walls, and glare-free LED floodlights.</p>
+              </div>
+            </article>
 
-            <div class="access-strip">
-              <div class="access-item">
-                <span class="access-label">PARKING</span>
-                <span class="access-value">Free on-site lot for players &amp; guests</span>
+            <article class="facility-photo-card">
+              <img
+                src="banner/banner3.jpg"
+                alt="Padel racket and ball beside the net under evening stadium lights"
+                loading="lazy"
+              />
+              <div class="facility-overlay">
+                <span class="facility-num">02</span>
+                <h3>Pro Desk &amp; Racket Rental</h3>
+                <p>Carbon rackets, fresh pressurized ball cans, grips, lockers, and courtside coffee.</p>
               </div>
-              <div class="access-item">
-                <span class="access-label">ARRIVAL</span>
-                <span class="access-value">Check in at the front desk 15 min early</span>
-              </div>
-            </div>
-          </aside>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 02: Club & Court Specifications (Light surface with subtle tilted backdrop) -->
-    <section class="section section-light" id="courts" aria-labelledby="courts-heading">
-      <div class="tilted-bg-stage" aria-hidden="true">
-        <div class="tilted-banner tilted-banner--courts">
-          <img src="banner/banenr2.jpg" alt="" loading="lazy" />
-        </div>
-      </div>
+    <!-- Section 03: Reservation Information (Deep Green #013F32 Rounded Editorial Card — Info Only) -->
+    <section class="reservation-section" id="reservations" aria-labelledby="reservations-heading">
+      <div class="container">
+        <div class="reservation-shell">
+          <!-- Tilted Background Banners Inside Deep Green Shell -->
+          <div class="tilted-bg-stage" aria-hidden="true">
+            <div class="tilted-banner tilted-banner--res-main">
+              <img src="banner/banner3.jpg" alt="" loading="lazy" />
+            </div>
+            <div class="tilted-banner tilted-banner--res-sub">
+              <img src="banner/banner4.jpg" alt="" loading="lazy" />
+            </div>
+          </div>
 
-      <div class="container container-narrow section-inner">
-        <div class="section-header section-header--light">
-          <span class="section-index section-index--light">02</span>
-          <div>
-            <p class="section-kicker section-kicker--light">THE FACILITY</p>
-            <h2 id="courts-heading" class="section-title section-title--light">Built for Real Rallies</h2>
+          <div class="reservation-content">
+            <div class="reservation-head">
+              <span class="res-index">#03</span>
+              <div>
+                <h2 id="reservations-heading" class="res-title">Where to Reserve a Court</h2>
+                <p class="res-lead">
+                  This page is informational only—no booking form required. Use either official channel below to check live slots and lock in your court.
+                </p>
+              </div>
+            </div>
+
+            <div class="reservation-panels">
+              <!-- Playtomic Channel -->
+              <article class="channel-card channel-card--volt" data-sample="true">
+                <div>
+                  <span class="channel-tag">FASTEST · LIVE AVAILABILITY</span>
+                  <h3>Playtomic App</h3>
+                  <p>
+                    Check real-time court slots, join open social games, and split court fees directly with your doubles group.
+                  </p>
+                </div>
+
+                <dl class="channel-details">
+                  <div class="detail-line">
+                    <dt>Search Club Name</dt>
+                    <dd><strong>Remington Studio</strong></dd>
+                  </div>
+                  <div class="detail-line">
+                    <dt>Session Options</dt>
+                    <dd>60, 90, or 120 minutes</dd>
+                  </div>
+                  <div class="detail-line">
+                    <dt>Available On</dt>
+                    <dd>iOS App Store &amp; Google Play</dd>
+                  </div>
+                </dl>
+              </article>
+
+              <!-- Direct Concierge Channel -->
+              <article class="channel-card" data-sample="true">
+                <div>
+                  <span class="channel-tag channel-tag--dark">DIRECT CONCIERGE</span>
+                  <h3>WhatsApp, Email &amp; Walk-In</h3>
+                  <p>
+                    Contact our front desk for recurring weekly groups, private coaching, corporate sessions, or same-day court checks.
+                  </p>
+                </div>
+
+                <dl class="channel-details">
+                  <div class="detail-line">
+                    <dt>WhatsApp</dt>
+                    <dd class="copy-row">
+                      <span>+62 XXX XXX XXX</span>
+                      <button type="button" class="inline-copy-btn" data-copy="+62 XXX XXX XXX">
+                        Copy
+                      </button>
+                    </dd>
+                  </div>
+                  <div class="detail-line">
+                    <dt>Email</dt>
+                    <dd class="copy-row">
+                      <span>hello@example.com</span>
+                      <button type="button" class="inline-copy-btn" data-copy="hello@example.com">
+                        Copy
+                      </button>
+                    </dd>
+                  </div>
+                  <div class="detail-line">
+                    <dt>Instagram</dt>
+                    <dd>@example</dd>
+                  </div>
+                </dl>
+              </article>
+            </div>
+
+            <div class="policy-strip">
+              <div>
+                <h4>Check-In</h4>
+                <p>Arrive 15 minutes before your slot to check in at reception.</p>
+              </div>
+              <div>
+                <h4>Rescheduling</h4>
+                <p>Free changes or cancellations up to 24 hours before match time.</p>
+              </div>
+              <div>
+                <h4>Gear Rental</h4>
+                <p>Rackets and fresh ball cans are available at the front desk on arrival.</p>
+              </div>
+            </div>
+
+            <p class="sample-notice" data-sample="true">
+              Sample address and placeholder contacts are shown above — replace with your live details before launch.
+            </p>
           </div>
         </div>
-
-        <p class="section-lead">
-          Everything you need for a clean, fast match is already on site—whether you are stepping onto a padel court for the first time or locking in your weekly doubles group.
-        </p>
-
-        <ol class="spec-ledger">
-          <li class="spec-row">
-            <span class="spec-num">01</span>
-            <div class="spec-body">
-              <h3>Panoramic Glass Courts</h3>
-              <p>
-                Tournament-spec blue artificial turf, 12mm tempered panoramic glass walls, and glare-free overhead LED lighting designed for clear ball tracking day and night.
-              </p>
-            </div>
-          </li>
-
-          <li class="spec-row">
-            <span class="spec-num">02</span>
-            <div class="spec-body">
-              <h3>Racket Rental &amp; Pro Desk</h3>
-              <p>
-                Carbon-frame padel rackets, fresh pressurized ball cans, and overgrips are ready at the reception desk—no need to own gear before your first session.
-              </p>
-            </div>
-          </li>
-
-          <li class="spec-row">
-            <span class="spec-num">03</span>
-            <div class="spec-body">
-              <h3>Locker Rooms &amp; Showers</h3>
-              <p>
-                Air-conditioned changing suites, hot showers, fresh towels, and secure day lockers so you can play before work or head straight out after your match.
-              </p>
-            </div>
-          </li>
-
-          <li class="spec-row">
-            <span class="spec-num">04</span>
-            <div class="spec-body">
-              <h3>Courtside Lounge &amp; Coffee Bar</h3>
-              <p>
-                Espresso, cold hydration drinks, and shaded seating facing the main court—built for post-match recaps and watching the next set unfold.
-              </p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Section 03: Reservation Information (Informational Only — No Booking Form) -->
-    <section class="section section-green" id="reservations" aria-labelledby="reservations-heading">
-      <div class="tilted-bg-stage" aria-hidden="true">
-        <div class="tilted-banner tilted-banner--reservations">
-          <img src="banner/banner3.jpg" alt="" loading="lazy" />
-        </div>
-        <div class="tilted-banner tilted-banner--reservations-secondary">
-          <img src="banner/banner4.jpg" alt="" loading="lazy" />
-        </div>
-      </div>
-
-      <div class="container container-wide section-inner">
-        <div class="section-header">
-          <span class="section-index">03</span>
-          <div>
-            <p class="section-kicker">RESERVATION INFORMATION</p>
-            <h2 id="reservations-heading" class="section-title">Where to Reserve a Court</h2>
-          </div>
-        </div>
-
-        <p class="section-lead section-lead--dark">
-          We do not take bookings directly on this page. Choose either of the official reservation channels below to check live court slots and confirm your match.
-        </p>
-
-        <div class="reservation-grid">
-          <!-- Channel 1: App Booking -->
-          <article class="channel-card channel-card--featured" data-sample="true">
-            <div class="channel-top">
-              <span class="channel-tag">RECOMMENDED · INSTANT CONFIRMATION</span>
-              <h3>Playtomic App</h3>
-              <p>
-                The fastest way to view real-time court availability, join open social matches, and split court fees with your group.
-              </p>
-            </div>
-
-            <dl class="channel-details">
-              <div class="detail-line">
-                <dt>Search Club Name</dt>
-                <dd><strong>Remington Studio</strong></dd>
-              </div>
-              <div class="detail-line">
-                <dt>Available Slots</dt>
-                <dd>60, 90, or 120-minute sessions</dd>
-              </div>
-              <div class="detail-line">
-                <dt>Platforms</dt>
-                <dd>iOS App Store &amp; Google Play</dd>
-              </div>
-            </dl>
-          </article>
-
-          <!-- Channel 2: Direct Desk / WhatsApp / Email -->
-          <article class="channel-card" data-sample="true">
-            <div class="channel-top">
-              <span class="channel-tag channel-tag--subtle">DIRECT CLUB CONCIERGE</span>
-              <h3>WhatsApp, Phone &amp; Walk-In</h3>
-              <p>
-                Reach our front desk for private coaching inquiries, recurring weekly groups, corporate tournaments, or same-day court checks.
-              </p>
-            </div>
-
-            <dl class="channel-details">
-              <div class="detail-line">
-                <dt>WhatsApp Concierge</dt>
-                <dd class="copy-row">
-                  <span>+62 XXX XXX XXX</span>
-                  <button type="button" class="inline-copy-btn" data-copy="+62 XXX XXX XXX">
-                    Copy
-                  </button>
-                </dd>
-              </div>
-              <div class="detail-line">
-                <dt>Front Desk Email</dt>
-                <dd class="copy-row">
-                  <span>hello@example.com</span>
-                  <button type="button" class="inline-copy-btn" data-copy="hello@example.com">
-                    Copy
-                  </button>
-                </dd>
-              </div>
-              <div class="detail-line">
-                <dt>Instagram DM</dt>
-                <dd>@example</dd>
-              </div>
-            </dl>
-          </article>
-        </div>
-
-        <!-- Booking Notes Bar -->
-        <div class="policy-bar">
-          <div class="policy-item">
-            <h4>Session Length</h4>
-            <p>Standard bookings run in 60 or 90-minute blocks. Extra time depends on court availability.</p>
-          </div>
-          <div class="policy-item">
-            <h4>Rescheduling</h4>
-            <p>Changes or cancellations are accepted up to 24 hours before your scheduled match time.</p>
-          </div>
-          <div class="policy-item">
-            <h4>Equipment</h4>
-            <p>Racket rentals and ball cans can be added at the front desk when you arrive—no pre-order needed.</p>
-          </div>
-        </div>
-
-        <p class="sample-notice" data-sample="true">
-          Sample venue address and contact details are shown above — replace them with your club's real details before launch.
-        </p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container container-wide footer-inner">
+    <div class="container footer-inner">
       <div class="footer-brand">
-        <span class="brand-name">REMINGTON STUDIO</span>
+        <span class="brand-name brand-name--dark">REMINGTON STUDIO</span>
         <p>It's not just a game. See you inside the glass.</p>
       </div>
       <div class="footer-links">
-        <a href="#hero">Top</a>
+        <a href="#top">Top</a>
         <a href="#venue">Location</a>
-        <a href="#courts">Facilities</a>
+        <a href="#facilities">Facilities</a>
         <a href="#reservations">Reservations</a>
       </div>
     </div>
   </footer>
 
-  <!-- Accessible Live Toast for Copy Actions -->
+  <!-- Accessible Live Toast -->
   <div class="toast" id="copy-toast" role="status" aria-live="polite" hidden></div>
 
   <script src="script.js"></script>

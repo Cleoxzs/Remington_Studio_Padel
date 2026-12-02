@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  /* 1. Mobile Navigation Drawer */
+  /* 1. Navigation Drawer Toggle */
   const menuToggle = document.getElementById('menu-toggle');
   const mobileNav = document.getElementById('mobile-nav');
 
@@ -29,30 +29,66 @@
     });
   }
 
-  /* 2. Active Navigation Link Tracking */
-  const navLinks = Array.from(document.querySelectorAll('.site-nav .nav-link'));
-  const sections = navLinks
-    .map((link) => document.querySelector(link.getAttribute('href')))
-    .filter(Boolean);
+  /* 2. Centerpiece Tilted Court Gallery Slider */
+  const slides = [
+    {
+      src: 'banner/banner4.jpg',
+      alt: 'Two yellow padel balls next to the white court line and black net',
+      title: 'Panoramic Blue Turf',
+      sub: 'Pro-grade surface & 12mm tempered glass',
+    },
+    {
+      src: 'banner/banenr2.jpg',
+      alt: 'Overhead view of two padel rackets and padel balls on a blue court',
+      title: 'Match-Ready Equipment',
+      sub: 'Carbon rackets & fresh pressurized balls at reception',
+    },
+    {
+      src: 'banner/banner3.jpg',
+      alt: 'Padel racket and ball on court under bright evening floodlights',
+      title: 'Evening Floodlit Play',
+      sub: 'Glare-free LED lighting for clear night rallies',
+    },
+    {
+      src: 'banner/banner1.jpg',
+      alt: 'Close-up of a yellow padel ball resting on the diagonal white court line',
+      title: 'Built for Every Rally',
+      sub: 'Crisp court markings & consistent ball bounce',
+    },
+  ];
 
-  if ('IntersectionObserver' in window && sections.length > 0) {
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const id = entry.target.getAttribute('id');
-          navLinks.forEach((link) => {
-            link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
-          });
-        });
-      },
-      { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
-    );
+  const imgEl = document.getElementById('spotlight-img');
+  const titleEl = document.getElementById('spotlight-title');
+  const subEl = document.getElementById('spotlight-sub');
+  const prevBtn = document.getElementById('prev-slide');
+  const nextBtn = document.getElementById('next-slide');
+  const dots = Array.from(document.querySelectorAll('#slide-dots .dot'));
+  let currentIndex = 0;
 
-    sections.forEach((section) => sectionObserver.observe(section));
-  }
+  const renderSlide = (index) => {
+    currentIndex = (index + slides.length) % slides.length;
+    const item = slides[currentIndex];
+    if (imgEl) {
+      imgEl.src = item.src;
+      imgEl.alt = item.alt;
+    }
+    if (titleEl) titleEl.textContent = item.title;
+    if (subEl) subEl.textContent = item.sub;
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('is-active', i === currentIndex);
+    });
+  };
 
-  /* 3. Copy-to-Clipboard Helper for Address & Contact Info */
+  if (prevBtn) prevBtn.addEventListener('click', () => renderSlide(currentIndex - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => renderSlide(currentIndex + 1));
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      const idx = Number(dot.getAttribute('data-index'));
+      if (!Number.isNaN(idx)) renderSlide(idx);
+    });
+  });
+
+  /* 3. Copy-to-Clipboard with Accessible Toast */
   const toast = document.getElementById('copy-toast');
   let toastTimer = null;
 
@@ -88,25 +124,4 @@
       }
     });
   });
-
-  /* 4. Subtle Scroll Reveal (Respects prefers-reduced-motion) */
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const revealTargets = document.querySelectorAll('.info-block, .venue-photo-frame, .spec-row, .channel-card, .policy-bar');
-
-  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-    revealTargets.forEach((el) => el.classList.add('reveal'));
-
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        });
-      },
-      { rootMargin: '0px 0px -60px 0px', threshold: 0.08 }
-    );
-
-    revealTargets.forEach((el) => revealObserver.observe(el));
-  }
 })();
