@@ -910,7 +910,7 @@ p {
 }
 
 .channel-card--volt {
-  border-color: var(--color-volt);
+  border-color: var(--border-dark);
 }
 
 .channel-tag {
@@ -928,7 +928,7 @@ p {
 .channel-tag--dark {
   background-color: var(--color-green);
   color: var(--color-volt);
-  border: 1px solid var(--border-volt);
+  border: 1px solid var(--border-dark);
 }
 
 .channel-card h3 {
@@ -1001,7 +1001,7 @@ p {
   gap: 16px;
   padding: 20px 24px;
   background-color: rgba(22, 22, 22, 0.88);
-  border: 1px solid var(--border-volt);
+  border: 1px solid var(--border-dark);
   border-radius: var(--radius-md);
 }
 
